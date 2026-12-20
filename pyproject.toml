@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qrforge"
+version = "0.1.0"
+description = "Generador de códigos QR de todo tipo (WiFi, vCard, eventos, 2FA, etc.) desde la terminal."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["qrcode[pil]>=7.4"]
+
+[project.optional-dependencies]
+decode = ["opencv-python-headless>=4.8"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+qrforge = "qrforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
